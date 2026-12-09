@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Stillroom · After the Light</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Stillroom home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>stillroom<span>.</span></a>
+      <span class="top-divider"></span>
+      <span class="product-label">Film review</span>
+      <button type="button" class="button share" id="share"><span class="link-icon" aria-hidden="true">↗</span> Share moment</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <header class="project">
+      <div>
+        <p class="eyebrow"><span class="sample-dot"></span> Sample project</p>
+        <h1>After the Light<span>.</span></h1>
+        <p class="project-meta">Music video <span>·</span> 2 cuts <span>·</span> 32 sec</p>
+      </div>
+      <div class="cut-toolbar">
+        <div class="segmented" role="group" aria-label="Choose cut">
+          <button type="button" id="cut-1" aria-pressed="true"><span>01</span> Original</button>
+          <button type="button" id="cut-2" aria-pressed="false"><span>02</span> Revised</button>
+        </div>
+        <button type="button" class="button compare" id="compare" aria-pressed="false"><span class="compare-icon" aria-hidden="true"></span> Compare</button>
+      </div>
+    </header>
+
+    <div class="review-grid">
+      <section class="media-column" aria-label="Film and timeline">
+        <div class="viewer" id="viewer">
+          <div class="frame" id="frame">
+            <img id="film-art" class="film-art" src="./assets/after-the-light.jpg" alt="">
+            <div class="film-grade" aria-hidden="true"></div>
+            <div class="film-title" id="film-title" aria-hidden="true"><span>AFTER THE LIGHT</span></div>
+            <span class="frame-label" id="frame-label">V1 <i></i> ORIGINAL</span>
+            <div class="comparison-labels" aria-hidden="true"><span>01 ORIGINAL</span><span>02 REVISED</span></div>
+            <div class="compare-divider" aria-hidden="true"></div>
+            <input class="compare-slider" id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Adjust comparison split" hidden>
+          </div>
+          <div class="transport">
+            <button class="icon-button playback" id="play" type="button" aria-label="Play"><span class="play-icon" aria-hidden="true"></span></button>
+            <button class="icon-button replay" id="replay" type="button" aria-label="Replay the last three seconds" title="Replay the last three seconds">↶</button>
+            <span class="time" id="time">00:18.4</span><span class="time-separator">/</span><span class="time duration">00:32.0</span>
+            <span class="transport-spacer"></span>
+            <button class="icon-button fullscreen" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen"><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+
+        <section class="timeline" aria-label="Timeline">
+          <div class="timeline-header"><h2>Timeline</h2><span id="marker-count">3 markers</span></div>
+          <div class="timeline-body">
+            <div class="filmstrip" aria-hidden="true"></div>
+            <input type="range" id="seek" min="0" max="32" value="18.4" step="0.1" aria-label="Seek film">
+            <div class="markers" id="markers"></div>
+            <div class="playhead" id="playhead" aria-hidden="true"></div>
+          </div>
+          <div class="time-ticks" aria-hidden="true"><span>00:00</span><span>00:08</span><span>00:16</span><span>00:24</span><span>00:32</span></div>
+        </section>
+      </section>
+
+      <aside class="notes-panel" aria-labelledby="notes-title">
+        <div class="notes-header">
+          <div class="notes-heading"><h2 id="notes-title">Review notes</h2><span class="note-count" id="note-count">3</span></div>
+          <p id="open-count">2 open · 1 resolved</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter notes">
+          <button type="button" data-filter="all" aria-pressed="true">All notes</button>
+          <button type="button" data-filter="open" aria-pressed="false">Open</button>
+          <button type="button" data-filter="resolved" aria-pressed="false">Resolved</button>
+        </div>
+        <div id="note-list" class="note-list"></div>
+        <form id="note-form" class="note-form">
+          <div class="compose-top"><label for="note-input">Add a note</label><span id="note-time">00:18.4</span></div>
+          <textarea id="note-input" rows="2" maxlength="500" required placeholder="What needs attention?"></textarea>
+          <button type="submit" class="button primary"><span aria-hidden="true">+</span> Add note</button>
+        </form>
+      </aside>
+    </div>
+
+    <footer class="workspace-footer"><span>Notes are saved on this device</span><span class="keyboard-hint"><kbd>Space</kbd> Play / pause <kbd>←</kbd> <kbd>→</kbd> Seek</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="share-dialog" class="share-dialog">
+    <form method="dialog"><button class="icon-button close-dialog" aria-label="Close">×</button></form>
+    <h2>Share this moment</h2>
+    <p>Copy the link to open this cut at the current time.</p>
+    <input id="share-url" aria-label="Link to this moment" readonly>
+    <button class="button primary" id="copy-link" type="button">Copy link</button>
+  </dialog>
+</body>
+</html>
